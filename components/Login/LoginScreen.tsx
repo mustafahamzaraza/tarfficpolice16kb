@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { KeyboardAvoidingView, Platform, useColorScheme } from "react-native";
-
+import { Languages } from "lucide-react-native";
 import { StatusBar as RNStatusBar } from "react-native";
+import { Eye, EyeOff } from "lucide-react-native";
 import { StatusBar } from "expo-status-bar";
 import {
   Image,
@@ -17,7 +18,6 @@ import NoInternetWrapper from "@/components/NoInternetWrapper";
 import { Colors } from "@/constants/Colors";
 import { useNavigation } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { toggleLanguage } from "@/utils/translation";
 import Toast from "react-native-toast-message";
 import { useMutation } from "@tanstack/react-query";
@@ -27,6 +27,9 @@ import { useAuth } from "@/libs/authContext";
 import { getDeviceName, getUniqueId } from "react-native-device-info";
 //import { useMutation } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
+
+import * as Font from "expo-font";
+import { useEffect } from "react";
 
 export default function LoginScreen() {
   const [username, setUsername] = useState("");
@@ -96,6 +99,20 @@ export default function LoginScreen() {
 //   });
 // },
 //   });
+
+// useEffect(() => {
+//   async function loadFont() {
+//     try {
+//       await Font.loadAsync(MaterialCommunityIcons.font);
+//       console.log("✅ FONT LOADED");
+//     } catch (e) {
+//       console.log("❌ FONT ERROR", e);
+//     }
+//   }
+
+//   loadFont();
+// }, []);
+
 
 
 const safeToast = (config: any) => {
@@ -225,11 +242,12 @@ const loginUser = useMutation({
               onPress={toggleLanguage}
               style={{ padding: 8, backgroundColor: "white", borderRadius: 50 }}
             >
-              <MaterialCommunityIcons
+              <Languages size={24} color="black" strokeWidth={2} />
+              {/* <MaterialCommunityIcons
                 name="translate"
                 size={24}
                 color={"black"}
-              />
+              /> */}
             </Pressable>
           </View>
          
@@ -277,14 +295,28 @@ const loginUser = useMutation({
     value={password}
     onChangeText={setPassword}
   />
-
-  <Pressable onPress={() => setShowPassword(!showPassword)}>
+<Pressable onPress={() => setShowPassword(!showPassword)}>
+  {showPassword ? (
+    <Eye
+      size={22}
+      color="#555"
+      strokeWidth={2}
+    />
+  ) : (
+    <EyeOff
+      size={22}
+      color="#555"
+      strokeWidth={2}
+    />
+  )}
+</Pressable>
+  {/* <Pressable onPress={() => setShowPassword(!showPassword)}>
     <MaterialCommunityIcons
       name={showPassword ? "eye" : "eye-off"}
       size={22}
       color="#555"
     />
-  </Pressable>
+  </Pressable> */}
 </View>
 
  <View style={styles.loginButtonContainer}>

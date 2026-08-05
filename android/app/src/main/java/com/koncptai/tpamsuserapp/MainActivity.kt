@@ -3,7 +3,6 @@ package com.koncptai.tpamsuserapp
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.content.Intent
-import android.content.IntentSender
 import android.os.Build
 import android.os.Bundle
 
@@ -22,34 +21,19 @@ import com.google.android.play.core.install.model.UpdateAvailability
 class MainActivity : ReactActivity() {
 
     private lateinit var appUpdateManager: AppUpdateManager
-    private val UPDATE_REQUEST_CODE = 1001
+
+    companion object {
+        private const val UPDATE_REQUEST_CODE = 1001
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Expo Splash Screen
         SplashScreenManager.registerOnActivity(this)
+
         super.onCreate(null)
 
-        // Initialize Play Core Update Manager
         appUpdateManager = AppUpdateManagerFactory.create(this)
 
-        // Check for update
-        appUpdateManager.appUpdateInfo.addOnSuccessListener { appUpdateInfo ->
-
-            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
-                appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
-            ) {
-                try {
-                    appUpdateManager.startUpdateFlowForResult(
-                        appUpdateInfo,
-                        AppUpdateType.IMMEDIATE,
-                        this,
-                        UPDATE_REQUEST_CODE
-                    )
-                } catch (e: IntentSender.SendIntentException) {
-                    e.printStackTrace()
-                }
-            }
-        }
+        checkForAppUpdate()
     }
 
     override fun getMainComponentName(): String = "main"
@@ -66,6 +50,52 @@ class MainActivity : ReactActivity() {
         )
     }
 
+    private fun checkForAppUpdate() {
+
+        appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
+
+            if (
+                info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
+                info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
+            ) {
+
+                appUpdateManager.startUpdateFlowForResult(
+                    info,
+                    AppUpdateType.IMMEDIATE,
+                    this,
+                    UPDATE_REQUEST_CODE
+                )
+
+            }
+
+        }
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
+
+            if (
+                info.updateAvailability() ==
+                UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
+            ) {
+
+                appUpdateManager.startUpdateFlowForResult(
+                    info,
+                    AppUpdateType.IMMEDIATE,
+                    this,
+                    UPDATE_REQUEST_CODE
+                )
+
+            }
+
+        }
+
+    }
+
+    @Deprecated("Deprecated in Java")
     override fun onActivityResult(
         requestCode: Int,
         resultCode: Int,
@@ -74,11 +104,11 @@ class MainActivity : ReactActivity() {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == UPDATE_REQUEST_CODE) {
-            // User cancelled or update failed
+
             if (resultCode != RESULT_OK) {
-                // Retry update
-                recreate()
+                checkForAppUpdate()
             }
+
         }
     }
 
@@ -93,4 +123,3 @@ class MainActivity : ReactActivity() {
         super.invokeDefaultOnBackPressed()
     }
 }
-

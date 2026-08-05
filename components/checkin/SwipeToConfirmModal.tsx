@@ -7,7 +7,7 @@ import {
   Pressable,
 } from "react-native";
 
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { ChevronsRight } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import SwipeButton from "rn-swipe-button";
 import { t } from "i18next";
@@ -59,12 +59,12 @@ export default function SwipeToConfirmModal({
               containerStyles={{ width: "100%" }}
               thumbIconBackgroundColor="#FFFFFF"
               thumbIconComponent={() => (
-                <MaterialCommunityIcons
-                  name="chevron-triple-right"
-                  size={18}
-                  color={"black"}
-                />
-              )}
+  <ChevronsRight
+    size={18}
+    color="black"
+    strokeWidth={2.5}
+  />
+)}
               title={state === "punch-in" ? t("slide-to-punch-in") : t("slide-to-punch-out")}
               titleColor="white"
               onSwipeSuccess={()=>{onSwipeSuccess(state)}}

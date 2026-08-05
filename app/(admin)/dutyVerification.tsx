@@ -13,7 +13,15 @@ import CTAButton from "@/components/ui/CTAButton";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "@/libs/axios";
 import { useAuth } from "@/libs/authContext";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  Building2,
+  MapPin,
+  Clock3,
+  Users,
+  TriangleAlert,
+  PencilLine,
+} from "lucide-react-native";
+
 import { toggleLanguage } from "@/utils/translation";
 import Toast from "react-native-toast-message";
 import { router } from "expo-router";
@@ -479,16 +487,22 @@ if (!Array.isArray(divisionList) || divisionList.length === 0){
           >
             {/* Division */}
             <View style={{ marginTop: 20 }}>
-              <Text style={{ fontSize: 18, fontWeight: "normal" }}>
-                Division
-              </Text>
+              
+              <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+  <Building2 size={20} color="#0c1f79" />
+  <Text style={{ fontSize: 18, marginLeft: 8 }}>Division</Text>
+</View>
 
               <Dropdown
-                style={{
-                  marginVertical: 6,
-                  minHeight: 48,
-                  paddingVertical: 10,
-                }}
+               style={{
+  marginTop: 8,
+  minHeight: 52,
+  borderWidth: 1,
+  borderColor: "#D9D9D9",
+  borderRadius: 12,
+  paddingHorizontal: 12,
+  
+}}
                 data={divisionList || []}
                 renderItem={renderItem}
                 labelField="label"
@@ -510,16 +524,21 @@ if (!Array.isArray(divisionList) || divisionList.length === 0){
             {/* Checkpoint */}
             {showElement("checkpoint") && (
               <View style={{ marginTop: 20 }}>
-                <Text style={{ fontSize: 18, fontWeight: "medium" }}>
-                  Select Checkpoint
-                </Text>
+                
+                <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+  <MapPin size={20} color="#0c1f79" />
+  <Text style={{ fontSize: 18, marginLeft: 8 }}>Select Checkpoint</Text>
+</View>
 
                 <Dropdown
-                  style={{
-                    marginVertical: 6,
-                    minHeight: 48,
-                    paddingVertical: 10,
-                  }}
+                style={{
+  marginTop: 8,
+  minHeight: 52,
+  borderWidth: 1,
+  borderColor: "#D9D9D9",
+  borderRadius: 12,
+  paddingHorizontal: 12,
+}}
                   data={checkpointsList || []}
                   renderItem={renderItem}
                   labelField="label"
@@ -542,16 +561,20 @@ if (!Array.isArray(divisionList) || divisionList.length === 0){
             {/* Shift */}
             {showElement("shift") && (
               <View style={{ marginTop: 20 }}>
-                <Text style={{ fontSize: 18, fontWeight: "medium" }}>
-                  Select Shift
-                </Text>
+               <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+  <Clock3 size={20} color="#0c1f79" />
+  <Text style={{ fontSize: 18, marginLeft: 8 }}>Select Shift</Text>
+</View>
 
                 <Dropdown
-                  style={{
-                    marginVertical: 6,
-                    minHeight: 48,
-                    paddingVertical: 10,
-                  }}
+                style={{
+  marginTop: 8,
+  minHeight: 52,
+  borderWidth: 1,
+  borderColor: "#D9D9D9",
+  borderRadius: 12,
+  paddingHorizontal: 12,
+}}
                   data={shiftsList || []}
                   renderItem={renderItem}
                   labelField="label"
@@ -574,16 +597,21 @@ if (!Array.isArray(divisionList) || divisionList.length === 0){
             {/* Personnel */}
             {showElement("personnel") && (
               <View style={{ marginTop: 20 }}>
-                <Text style={{ fontSize: 18, fontWeight: "medium" }}>
-                  Select Personnel
-                </Text>
+               
+               <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+  <Users size={20} color="#0c1f79" />
+  <Text style={{ fontSize: 18, marginLeft: 8 }}>Select Personnel</Text>
+</View>
 
                 <Dropdown
                   style={{
-                    marginVertical: 6,
-                    minHeight: 48,
-                    paddingVertical: 10,
-                  }}
+  marginTop: 8,
+  minHeight: 52,
+  borderWidth: 1,
+  borderColor: "#D9D9D9",
+  borderRadius: 12,
+  paddingHorizontal: 12,
+}}
                   data={personnelList || []}
                   renderItem={renderItem}
                   labelField="label"
@@ -606,16 +634,20 @@ if (!Array.isArray(divisionList) || divisionList.length === 0){
             {/* Absent Reason */}
             {showElement("absentReason") && (
               <View style={{ marginTop: 20 }}>
-                <Text style={{ fontSize: 18, fontWeight: "medium" }}>
-                  Select Absent Reason
-                </Text>
+               <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+  <TriangleAlert size={20} color="#E53935" />
+  <Text style={{ fontSize: 18, marginLeft: 8 }}>Select Absent Reason</Text>
+</View>
 
                 <Dropdown
-                  style={{
-                    marginVertical: 6,
-                    minHeight: 48,
-                    paddingVertical: 10,
-                  }}
+                 style={{
+  marginTop: 8,
+  minHeight: 52,
+  borderWidth: 1,
+  borderColor: "#D9D9D9",
+  borderRadius: 12,
+  paddingHorizontal: 12,
+}}
                   data={remarkReasons || []}
                   renderItem={renderItem}
                   labelField="label"
@@ -632,9 +664,11 @@ if (!Array.isArray(divisionList) || divisionList.length === 0){
             {/* Other Reason */}
             {showElement("otherReason") && (
               <View style={{ marginTop: 20 }}>
-                <Text style={{ fontSize: 18, fontWeight: "medium" }}>
-                  Other Reason
-                </Text>
+                
+                <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
+  <PencilLine size={20} color="#0c1f79" />
+  <Text style={{ fontSize: 18, marginLeft: 8 }}>Other Reason</Text>
+</View>
 
                 <TextInput
                   style={{

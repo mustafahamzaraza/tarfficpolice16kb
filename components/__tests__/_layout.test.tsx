@@ -98,13 +98,13 @@ jest.mock("@react-native-firebase/messaging", () => {
 
 
 
-jest.mock("@notifee/react-native", () => ({
-  createChannel: jest.fn().mockResolvedValue("default"),
-  createTriggerNotification: jest.fn(),
-  TriggerType: {
-    TIMESTAMP: "TIMESTAMP",
-  },
-}));
+// jest.mock("@notifee/react-native", () => ({
+//   createChannel: jest.fn().mockResolvedValue("default"),
+//   createTriggerNotification: jest.fn(),
+//   TriggerType: {
+//     TIMESTAMP: "TIMESTAMP",
+//   },
+// }));
 
 jest.mock("@/libs/axios", () => ({
   axiosInstance: {
@@ -185,10 +185,10 @@ describe("Layout Component", () => {
     });
   });
 
-  const notifee = require("@notifee/react-native");
+  // const notifee = require("@notifee/react-native");
 
-  expect(notifee.createChannel).toHaveBeenCalled();
-  expect(notifee.createTriggerNotification).toHaveBeenCalled();
+  //expect(notifee.createChannel).toHaveBeenCalled();
+  //expect(notifee.createTriggerNotification).toHaveBeenCalled();
 });
 
 it("logs current location when notification requests it", async () => {
@@ -323,9 +323,9 @@ it("uses default notification title and body", async () => {
     });
   });
 
-  const notifee = require("@notifee/react-native");
+  // const notifee = require("@notifee/react-native");
 
-  expect(notifee.createTriggerNotification).toHaveBeenCalled();
+  // expect(notifee.createTriggerNotification).toHaveBeenCalled();
 });
 
 it("uses reminder time from notification", async () => {

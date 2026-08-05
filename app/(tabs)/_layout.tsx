@@ -1,13 +1,19 @@
 import { Redirect, Tabs } from "expo-router";
 import React from "react";
 import { Platform, ActivityIndicator, View } from "react-native";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  House,
+  LayoutDashboard,
+  Calendar,
+  CircleUserRound,
+  CircleUser,
+} from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { useAuth } from "@/libs/authContext";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import { TouchableOpacity } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 
@@ -80,7 +86,11 @@ export default function TabLayout() {
           onPress={() => router.push("/profile")}
           style={{ marginRight: 15 }}
         >
-          <Ionicons name="person-circle-outline" size={28} color="#000" />
+         <CircleUserRound
+  size={28}
+  color="#000"
+  strokeWidth={2}
+/>
         </TouchableOpacity>
       ),
 
@@ -150,11 +160,19 @@ tabBarHideOnKeyboard: true,
         onPress={() => router.push("/profile")}
         style={{ marginRight: 15 }}
       >
-        <Ionicons name="person-circle-outline" size={28} color="#000" />
+      <CircleUser
+  size={28}
+  color="#000"
+  strokeWidth={2}
+/>
       </TouchableOpacity>
     ),
     tabBarIcon: ({ color }) => (
-      <MaterialCommunityIcons name="home" size={24} color={color} />
+     <House
+  size={24}
+  color={color}
+  strokeWidth={2}
+/>
     ),
   }}
 />
@@ -165,11 +183,11 @@ tabBarHideOnKeyboard: true,
           //headerShown: false,
           title: t("dashboard"),
           tabBarIcon: ({ color }) => (
-            <MaterialCommunityIcons
-              name="view-dashboard"
-              size={24}
-              color={color}
-            />
+           <LayoutDashboard
+  size={24}
+  color={color}
+  strokeWidth={2}
+/>
           ),
         }}
       />
@@ -181,7 +199,11 @@ tabBarHideOnKeyboard: true,
     title: t("calendar"),
 
     tabBarIcon: ({ color }) => (
-      <MaterialCommunityIcons name="calendar" size={24} color={color} />
+      <Calendar
+  size={24}
+  color={color}
+  strokeWidth={2}
+/>
     ),
   }}
 />

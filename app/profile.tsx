@@ -10,9 +10,19 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "@/libs/authContext";
 import { deleteAccount } from "@/libs/api/user";
+import {
+  ArrowLeft,
+  ChevronRight,
+  Badge,
+  CircleHelp,
+  Shield,
+  FileText,
+  Trash2,
+  ShieldUser,
+} from "lucide-react-native";
+
 
 const ProfileScreen = () => {
   const router = useRouter();
@@ -30,20 +40,30 @@ const [deleting, setDeleting] = React.useState(false);
     icon: isDark ? "#FFFFFF" : "#000000",
   };
 
-  const Card = ({ title, icon, onPress }) => (
-    <TouchableOpacity
-      style={[styles.card, { backgroundColor: colors.card }]}
-      onPress={onPress}
-    >
-      <View style={styles.cardContent}>
-        <MaterialCommunityIcons name={icon} size={22} color="#FFC107" />
-        <Text style={[styles.cardText, { color: colors.text }]}>
-          {title}
-        </Text>
-      </View>
-      <MaterialCommunityIcons name="chevron-right" size={22} color="#999" />
-    </TouchableOpacity>
-  );
+const Card = ({
+  title,
+  icon,
+  onPress,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  onPress?: () => void;
+}) => (
+  <TouchableOpacity
+    style={[styles.card, { backgroundColor: colors.card }]}
+    onPress={onPress}
+    disabled={!onPress}
+  >
+    <View style={styles.cardContent}>
+      {icon}
+      <Text style={[styles.cardText, { color: colors.text }]}>
+        {title}
+      </Text>
+    </View>
+
+    <ChevronRight size={22} color="#999" />
+  </TouchableOpacity>
+);
 
 
   const handleDeleteAccount = () => {
@@ -99,11 +119,10 @@ const confirmDeleteAccount = async () => {
       {/* 🚔 Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <MaterialCommunityIcons
-            name="arrow-left"
-            size={24}
-            color={colors.icon}
-          />
+         <ArrowLeft
+  size={24}
+  color={colors.icon}
+/>
         </TouchableOpacity>
 
         <Text style={[styles.title, { color: colors.text }]}>
@@ -118,11 +137,11 @@ const confirmDeleteAccount = async () => {
           { backgroundColor: colors.card },
         ]}
       >
-        <MaterialCommunityIcons
-          name="police-badge"
-          size={50}
-          color="#FFC107"
-        />
+     <ShieldUser
+  size={50}
+  color="#FFC107"
+  strokeWidth={2}
+/>
 
         <Text style={[styles.profileName, { color: colors.text }]}>
           {userDetails?.fullName || "N/A"}
@@ -144,29 +163,29 @@ const confirmDeleteAccount = async () => {
 
       {/* 📂 Cards */}
       <View style={{ marginTop: 20 }}>
-        <Card
-          title="About Us"
-          icon="information-outline"
-          onPress={() => router.push("/about-us")}
-        />
-
-        <Card
-          title="Privacy Policy"
-          icon="shield-lock-outline"
-          onPress={() => router.push("/privacy-policy")}
-        />
-
-        <Card
-          title="Terms & Conditions"
-          icon="file-document-outline"
-          onPress={() => router.push("/terms-conditions")}
-        />
+     <Card
+  title="About Us"
+  icon={<CircleHelp size={22} color="#FFC107" />}
+  onPress={() => router.push("/about-us")}
+/>
 
 <Card
-  title={deleting ? "Deleting..." : "Delete Account"}
-  icon="delete-outline"
-  onPress={deleting ? undefined : handleDeleteAccount}
+  title="Privacy Policy"
+  icon={<Shield size={22} color="#FFC107" />}
+  onPress={() => router.push("/privacy-policy")}
 />
+
+<Card
+  title="Terms & Conditions"
+  icon={<FileText size={22} color="#FFC107" />}
+  onPress={() => router.push("/terms-conditions")}
+/>
+
+{/* <Card
+  title={deleting ? "Deleting..." : "Delete Account"}
+  icon={<Trash2 size={22} color="#FFC107" />}
+  onPress={deleting ? undefined : handleDeleteAccount}
+/> */}
 
       </View>
     </SafeAreaView>
@@ -249,7 +268,6 @@ const styles = StyleSheet.create({
 // } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
 // import { useRouter } from "expo-router";
-// import { MaterialCommunityIcons } from "@expo/vector-icons";
 // import { useAuth } from "@/libs/authContext"; // ✅ IMPORTANT
 
 // const ProfileScreen = () => {

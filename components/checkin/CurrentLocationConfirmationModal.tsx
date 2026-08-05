@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, View, Pressable } from "react-native";
 import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
-import { Ionicons } from "@expo/vector-icons";
+import { ArrowLeft } from "lucide-react-native";
 import * as Location from "expo-location";
 
 const DEFAULT_LOCATION = {
@@ -106,7 +106,11 @@ const moveCameraToLocation = () => {
     <View style={styles.container}>
       {/* Back Button */}
       <Pressable testID="back-button" onPress={handleBackPress} style={styles.backButton}>
-        <Ionicons name="arrow-back" size={24} color="#000" />
+       <ArrowLeft
+  size={24}
+  color="#000"
+  strokeWidth={2.25}
+/>
       </Pressable>
 
       {/* Map */}

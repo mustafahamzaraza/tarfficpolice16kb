@@ -1,4 +1,8 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  Clock3,
+  Clock8,
+  MapPin,
+} from "lucide-react-native";
 import { router, useFocusEffect, useNavigation } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -204,7 +208,34 @@ const fetchLocation = async () => {
     /* =========================
        3. SINGLE LOCATION CALL ONLY
     ========================= */
-    const location = await Location.getCurrentPositionAsync({});
+    // const location = await Location.getCurrentPositionAsync({});
+
+
+// let location = await Location.getLastKnownPositionAsync();
+
+// if (!location) {
+//   location = await Location.getCurrentPositionAsync({
+//     accuracy: Location.Accuracy.High,
+//   });
+// }
+
+
+let location = await Location.getLastKnownPositionAsync({maxAge: 10000});
+
+if (!location) {
+  const locationPromise = Location.getCurrentPositionAsync({
+    accuracy: Location.Accuracy.High,
+  });
+
+  const timeoutPromise = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error("Location timeout")), 10000)
+  );
+
+  location = await Promise.race([
+    locationPromise,
+    timeoutPromise,
+  ]);
+}
 
     console.log("location:", location);
     console.log("mocked:", location?.mocked);
@@ -556,6 +587,9 @@ const calculateDistance = (lat1, lon1, lat2, lon2) => {
 };
 
 
+
+
+
   return (
     <>
       {upcomingShiftData ? (
@@ -635,11 +669,11 @@ const calculateDistance = (lat1, lon1, lat2, lon2) => {
           <View style={[    styles.punchStats, { marginBottom: 72 + insets.bottom + 20, },]}>
           
             <View style={styles.stat}>
-              <MaterialCommunityIcons
-                name="clock-time-four-outline"
-                size={24}
-                color={Colors.primary.textBlack}
-              />
+             <Clock3
+  size={24}
+  color={Colors.primary.textBlack}
+  strokeWidth={2}
+/>
               <Text style={styles.statTime}>
                 {upcomingShiftData?.punchIn
                   ? dayjs(upcomingShiftData?.punchIn).format("HH:mm")
@@ -648,11 +682,11 @@ const calculateDistance = (lat1, lon1, lat2, lon2) => {
               <Text style={styles.statLabel}>{t("punch-in")}</Text>
             </View>
             <View style={styles.stat}>
-              <MaterialCommunityIcons
-                name="clock-time-eight-outline"
-                size={24}
-                color={Colors.primary.textBlack}
-              />
+             <Clock8
+  size={24}
+  color={Colors.primary.textBlack}
+  strokeWidth={2}
+/>
               <Text style={styles.statTime}>
                 {" "}
                 {upcomingShiftData?.punchOut
@@ -663,19 +697,18 @@ const calculateDistance = (lat1, lon1, lat2, lon2) => {
             </View>
          
             <View style={styles.stat}>
-              <MaterialCommunityIcons
-                name="map-marker"
-                size={24}
-                color={Colors.primary.textBlack}
-                onPress={() => {
-                  router.push("/location", {
-                    // params: { latit: location },
-                  });
-                  // navigation.navigate("location");
-                }}
-              />
-              <Text style={styles.statTime}>{t("current")}</Text>
-              <Text style={styles.statLabel}>{t("location")}</Text>
+              <Pressable
+  style={styles.stat}
+  onPress={() => router.push("/location")}
+>
+  <MapPin
+    size={24}
+    color={Colors.primary.textBlack}
+    strokeWidth={2}
+  />
+  <Text style={styles.statTime}>{t("current")}</Text>
+  <Text style={styles.statLabel}>{t("location")}</Text>
+</Pressable>
             </View>
           </View>
         </>
@@ -1088,15 +1121,37 @@ const styles = StyleSheet.create({
 
 
 
-// import { MaterialCommunityIcons } from "@expo/vector-icons";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import {
+//   Clock3,
+//   Clock8,
+//   MapPin,
+// } from "lucide-react-native";
 // import { router, useFocusEffect, useNavigation } from "expo-router";
 // import { useCallback, useEffect, useRef, useState } from "react";
 // import { useTranslation } from "react-i18next";
-
-// import DeviceInfo from "react-native-device-info";
-// import Geolocation from "react-native-geolocation-service";
-// import { NativeModules} from "react-native";
-// import MockLocationDetector from "react-native-turbo-mock-location-detector";
+// import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 // import {
 //   View,
 //   Text,
@@ -1128,6 +1183,15 @@ const styles = StyleSheet.create({
 // import { startForegroundTracking } from "@/index";
 // import { SafeAreaView } from "react-native-safe-area-context";
 
+// import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+// import { Dimensions } from "react-native";
+
+// const { width } = Dimensions.get("window");
+
+// const TAB_BAR_HEIGHT = 72;
+// const BUTTON_SIZE = Math.min(width * 0.55, 170);
+
 // export default function BeforeCheckInOut({
 //   setIsShiftCompleted,
 //   upcomingShiftData,
@@ -1145,10 +1209,12 @@ const styles = StyleSheet.create({
 //     showCurrentLocationConfirmationModal,
 //     setShowCurrentLocationConfirmationModal,
 //   ] = useState(false);
+//    const insets = useSafeAreaInsets();
 //   const navigation = useNavigation();
 //   const queryClient = useQueryClient();
 //   const { t } = useTranslation();
 
+//   const tabBarHeight = useBottomTabBarHeight();
 // //const autoCloseTimer = useRef<NodeJS.Timeout | null>(null);
 
 
@@ -1166,6 +1232,11 @@ const styles = StyleSheet.create({
 
 // const theme = useColorScheme();
 // const isDark = theme === "dark";
+
+
+
+
+
   
 // const punchIn = useMutation({
 //   mutationFn: async (punchInData: any) => {
@@ -1230,155 +1301,6 @@ const styles = StyleSheet.create({
 //       setShowCurrentLocationConfirmationModal(false);
 //     },
 //   });
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-// //       !coords ||
-// //       typeof coords.latitude !== "number" ||
-// //       typeof coords.longitude !== "number"
-// //     ) {
-// //       setIsLoading(false);
-
-// //       Toast.show({
-// //         type: "error",
-// //         text1: "Location unavailable",
-// //         text2: "Restart GPS and try again",
-// //       });
-
-// //       return;
-// //     }
-
-// //     const userLat = Number(coords.latitude);
-// //     const userLng = Number(coords.longitude);
-
-// //     // =====================================================
-// //     // 8. CHECKPOINT VALIDATION
-// //     // =====================================================
-// //     const cpLat = parseFloat(
-// //       upcomingShiftData?.checkpointInTpam?.lattitude
-// //     );
-
-// //     const cpLng = parseFloat(
-// //       upcomingShiftData?.checkpointInTpam?.longitude
-// //     );
-
-// //     if (!cpLat || !cpLng) {
-// //       throw new Error("Checkpoint missing");
-// //     }
-
-// //     // =====================================================
-// //     // 9. DISTANCE CALCULATION
-// //     // =====================================================
-// //     const distance = calculateDistance(
-// //       userLat,
-// //       userLng,
-// //       cpLat,
-// //       cpLng
-// //     );
-
-// //     setDistanceFromCheckpoint(Math.round(distance));
-
-// //     setCurrentLocationName(`${userLat}, ${userLng}`);
-// //     setCheckpointLocationName(`${cpLat}, ${cpLng}`);
-
-// //     // =====================================================
-// //     // 10. GEO-FENCE CHECK
-// //     // =====================================================
-// //     const ALLOWED_RADIUS = 300;
-
-// //     if (distance > ALLOWED_RADIUS) {
-// //       setIsAllowed(false);
-// //       setIsLoading(false);
-
-// //       Toast.show({
-// //         type: "error",
-// //         text1: "Outside checkpoint area",
-// //         text2: `${Math.round(distance)} meters away`,
-// //       });
-
-// //       return;
-// //     }
-
-// //     // =====================================================
-// //     // 11. SUCCESS STATE
-// //     // =====================================================
-// //     setIsAllowed(true);
-// //     setLocation(position);
-
-// //     setShowCurrentLocationConfirmationModal(true);
-
-// //     // =====================================================
-// //     // 12. TIMER LOGIC
-// //     // =====================================================
-// //     setSecondsLeft(7);
-
-// //     if (hasPunchedIn) {
-// //       countdownInterval.current = setInterval(() => {
-// //         setSecondsLeft((prev) => {
-// //           if (prev <= 1) {
-// //             clearInterval(countdownInterval.current);
-// //             return 0;
-// //           }
-// //           return prev - 1;
-// //         });
-// //       }, 1000);
-
-// //       autoCloseTimer.current = setTimeout(() => {
-// //         setShowCurrentLocationConfirmationModal(false);
-// //         setIsLoading(false);
-
-// //         Toast.show({
-// //           type: "info",
-// //           text1: "Timed out",
-// //           text2: "Please confirm again",
-// //         });
-// //       }, 7000);
-// //     }
-
-// //     setTimeout(() => setIsLoading(false), 300);
-// //   } catch (error) {
-// //     console.log("Location Error:", error);
-
-// //     setIsLoading(false);
-
-// //     Toast.show({
-// //       type: "error",
-// //       text1: "Location Failed",
-// //       text2: error?.message || "Try again",
-// //     });
-// //   }
-// // };
-
-
 
 
 
@@ -1856,13 +1778,17 @@ const styles = StyleSheet.create({
 //             </View>
 //           )}
 //           {hasPunchedOut && <View style={{ height: 160 }}></View>}
-//           <View style={styles.punchStats}>
+          
+
+//           {/** latest change **/}
+//           <View style={[    styles.punchStats, { marginBottom: 72 + insets.bottom + 20, },]}>
+          
 //             <View style={styles.stat}>
-//               <MaterialCommunityIcons
-//                 name="clock-time-four-outline"
-//                 size={24}
-//                 color={Colors.primary.textBlack}
-//               />
+//              <Clock3
+//   size={24}
+//   color={Colors.primary.textBlack}
+//   strokeWidth={2}
+// />
 //               <Text style={styles.statTime}>
 //                 {upcomingShiftData?.punchIn
 //                   ? dayjs(upcomingShiftData?.punchIn).format("HH:mm")
@@ -1871,11 +1797,11 @@ const styles = StyleSheet.create({
 //               <Text style={styles.statLabel}>{t("punch-in")}</Text>
 //             </View>
 //             <View style={styles.stat}>
-//               <MaterialCommunityIcons
-//                 name="clock-time-eight-outline"
-//                 size={24}
-//                 color={Colors.primary.textBlack}
-//               />
+//              <Clock8
+//   size={24}
+//   color={Colors.primary.textBlack}
+//   strokeWidth={2}
+// />
 //               <Text style={styles.statTime}>
 //                 {" "}
 //                 {upcomingShiftData?.punchOut
@@ -1886,19 +1812,18 @@ const styles = StyleSheet.create({
 //             </View>
          
 //             <View style={styles.stat}>
-//               <MaterialCommunityIcons
-//                 name="map-marker"
-//                 size={24}
-//                 color={Colors.primary.textBlack}
-//                 onPress={() => {
-//                   router.push("/location", {
-//                     // params: { latit: location },
-//                   });
-//                   // navigation.navigate("location");
-//                 }}
-//               />
-//               <Text style={styles.statTime}>{t("current")}</Text>
-//               <Text style={styles.statLabel}>{t("location")}</Text>
+//               <Pressable
+//   style={styles.stat}
+//   onPress={() => router.push("/location")}
+// >
+//   <MapPin
+//     size={24}
+//     color={Colors.primary.textBlack}
+//     strokeWidth={2}
+//   />
+//   <Text style={styles.statTime}>{t("current")}</Text>
+//   <Text style={styles.statLabel}>{t("location")}</Text>
+// </Pressable>
 //             </View>
 //           </View>
 //         </>
@@ -2086,17 +2011,31 @@ const styles = StyleSheet.create({
 //         shadowOffset: { width: 0, height: 4 },
 //       }}
 //     >
-//       <Text
-//         style={{
-//           fontSize: 16,
-//           fontWeight: "700",
-//           textAlign: "center",
-//           marginBottom: 14,
-//           color: isDark ? "#fff" : "#111",
-//         }}
-//       >
-//         📡 Fetching Location
-//       </Text>
+      
+//       <View
+//   style={{
+//     flexDirection: "row",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     marginBottom: 14,
+//   }}
+// >
+//   <Text
+//     style={{
+//       fontSize: 16,
+//       fontWeight: "700",
+//       color: isDark ? "#fff" : "#111",
+//       marginRight: 8,
+//     }}
+//   >
+//     📡 Wait! Fetching Location
+//   </Text>
+
+//   <ActivityIndicator
+//     size="small"
+//     color={isDark ? "#fff" : Colors.primary.color}
+//   />
+// </View>
 
 //       {/* CHECKPOINT */}
 //       <Text style={{ color: "#888", fontSize: 12 }}>
@@ -2231,10 +2170,13 @@ const styles = StyleSheet.create({
 //   },
 //   punchButton: {
 //     marginTop: "auto",
-//     width: 160,
-//     height: 160,
-//     borderRadius: 80,
-//     backgroundColor: "#fff",
+//     // width: 130,
+//     // height: 130,
+//     // borderRadius: 80,
+//      width: BUTTON_SIZE,
+//      height: BUTTON_SIZE,
+//      borderRadius: BUTTON_SIZE / 2,
+//      backgroundColor: "#fff",
 //     // borderWidth: 4,
 //     // borderColor: "#e0e0e0",
 //     justifyContent: "center",

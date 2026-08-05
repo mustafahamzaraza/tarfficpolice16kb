@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Image, Pressable, Modal } from "react-native";
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  Languages,
+  LogOut,
+  House,
+  LayoutGrid,
+  CalendarDays,
+} from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 // import {
 //   GestureHandlerRootView,
@@ -64,13 +70,17 @@ export default function CheckInScreen() {
               toggleLanguage();
             }}
           >
-            <MaterialCommunityIcons
-              name="translate"
-              size={24}
-              color={"#4787FF"}
-            />
+           <Languages
+  size={24}
+  color="#4787FF"
+  strokeWidth={2.2}
+/>
           </Pressable>
-          <MaterialCommunityIcons name="logout" size={24} color={"#CA282C"} />
+        <LogOut
+  size={24}
+  color="#CA282C"
+  strokeWidth={2.2}
+/>
         </View>
       </View>
 
@@ -90,11 +100,13 @@ export default function CheckInScreen() {
           ]}
           onPress={() => setActiveTab("home")} // Set active tab to "home"
         >
-          <Ionicons
-            name="home"
-            size={18}
-            color={activeTab === "home" ? Colors.primary.yellowColor : "white"}
-          />
+       <House
+  size={18}
+  color={activeTab === "home"
+    ? Colors.primary.yellowColor
+    : "white"}
+  strokeWidth={2.2}
+/>
           {activeTab === "home" && (
             <Text
               style={[
@@ -117,11 +129,13 @@ export default function CheckInScreen() {
           ]}
           onPress={() => setActiveTab("apps")} // Set active tab to "apps"
         >
-          <Ionicons
-            name="apps"
-            size={18}
-            color={activeTab === "apps" ? Colors.primary.yellowColor : "white"}
-          />
+          <LayoutGrid
+  size={18}
+  color={activeTab === "apps"
+    ? Colors.primary.yellowColor
+    : "white"}
+  strokeWidth={2.2}
+/>
           {activeTab === "apps" && (
             <Text
               style={[
@@ -144,13 +158,15 @@ export default function CheckInScreen() {
           ]}
           onPress={() => setActiveTab("calendar")} // Set active tab to "calendar"
         >
-          <Ionicons
-            name="calendar"
-            size={18}
-            color={
-              activeTab === "calendar" ? Colors.primary.yellowColor : "white"
-            }
-          />
+          <CalendarDays
+  size={18}
+  color={
+    activeTab === "calendar"
+      ? Colors.primary.yellowColor
+      : "white"
+  }
+  strokeWidth={2.2}
+/>
           {activeTab === "calendar" && (
             <Text
               style={[

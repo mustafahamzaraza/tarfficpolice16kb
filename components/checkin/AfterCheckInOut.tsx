@@ -1,4 +1,4 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+
 import { useNavigation } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

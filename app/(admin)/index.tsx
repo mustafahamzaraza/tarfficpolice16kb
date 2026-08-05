@@ -6,7 +6,7 @@ import { Colors } from "@/constants/Colors";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useAuth } from "@/libs/authContext";
 import { Redirect, router } from "expo-router";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Languages, LogOut, ShieldCheck } from "lucide-react-native";
 import { toggleLanguage } from "@/utils/translation";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -31,11 +31,11 @@ export default function Home() {
               toggleLanguage();
             }}
           >
-            <MaterialCommunityIcons
-              name="translate"
-              size={24}
-              color={"#4787FF"}
-            />
+           <Languages
+  size={24}
+  color="#4787FF"
+  strokeWidth={2.2}
+/>
           </Pressable>
          
          
@@ -59,7 +59,11 @@ export default function Home() {
              );
            }}
          >
-           <MaterialCommunityIcons name="logout" size={24} color={"#CA282C"} />
+           <LogOut
+  size={24}
+  color="#CA282C"
+  strokeWidth={2.2}
+/>
          </Pressable>
          
          
@@ -85,28 +89,29 @@ export default function Home() {
       </Text>
       <View style={{ marginTop: 8 }}>
         <Pressable
-          style={{
-            padding: 16,
-            backgroundColor: Colors.primary.color,
-            borderRadius: 8,
-          }}
-          onPress={() => {
-            router.push("/dutyVerification");
-            // Navigate to the duty verification screen
-            // For example, using navigation.navigate('DutyVerification');
-          }}
-        >
-          <Text
-            style={{
-              color: "white",
-              textAlign: "center",
-              fontSize: 18,
-              fontWeight: "medium",
-            }}
-          >
-            Verify Duty
-          </Text>
-        </Pressable>
+  style={{
+    padding: 16,
+    backgroundColor: Colors.primary.color,
+    borderRadius: 12,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 8,
+  }}
+  onPress={() => router.push("/dutyVerification")}
+>
+  <ShieldCheck color="white" size={22} />
+
+  <Text
+    style={{
+      color: "white",
+      fontSize: 18,
+      fontWeight: "600",
+    }}
+  >
+    Verify Duty
+  </Text>
+</Pressable>
       </View>
     </SafeAreaView>
     // </GestureHandlerRootView>
